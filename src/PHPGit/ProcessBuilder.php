@@ -28,7 +28,6 @@ namespace PHPGit;
 
 use Symfony\Component\Process\Exception\InvalidArgumentException;
 use Symfony\Component\Process\Exception\LogicException;
-use Symfony\Component\Process\ProcessUtils;
 use Symfony\Component\Process\Process;
 
 /**
@@ -188,7 +187,7 @@ class ProcessBuilder
      */
     public function setInput($input)
     {
-        $this->input = ProcessUtils::validateInput(__METHOD__, $input);
+        $this->input = $input;
 
         return $this;
     }
@@ -276,14 +275,8 @@ class ProcessBuilder
         }
 
         $arguments = array_merge($this->prefix, $this->arguments);
-        $process = new Process($arguments, $this->cwd, $this->env, $this->input, $this->timeout, $this->options);
-        // to preserve the BC with symfony <3.3, we convert the array structure
-        // to a string structure to avoid the prefixing with the exec command
-        $process->setCommandLine($process->getCommandLine());
+        $process = new Process($arguments, $this->cwd, $this->env, $this->input, $this->timeout);
 
-        if ($this->inheritEnv) {
-            $process->inheritEnvironmentVariables();
-        }
         if ($this->outputDisabled) {
             $process->disableOutput();
         }
