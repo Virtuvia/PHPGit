@@ -41,7 +41,6 @@ class ProcessBuilder
     private $input;
     private $timeout = 60;
     private $options;
-    private $inheritEnv = true;
     private $prefix = [];
     private $outputDisabled = false;
 
@@ -122,20 +121,6 @@ class ProcessBuilder
     public function setWorkingDirectory($cwd)
     {
         $this->cwd = $cwd;
-
-        return $this;
-    }
-
-    /**
-     * Sets whether environment variables will be inherited or not.
-     *
-     * @param bool $inheritEnv
-     *
-     * @return $this
-     */
-    public function inheritEnvironmentVariables($inheritEnv = true)
-    {
-        $this->inheritEnv = $inheritEnv;
 
         return $this;
     }
